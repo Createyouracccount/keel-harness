@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import Iterable, Sequence
 
+from .completion import CompletionPredicate, Incomplete
 from .guards import DEFAULT_MAX_OUTPUT_CHARS
 from .hooks import PreToolHook
 from .permissions import AskHandler, PermissionEngine, PermissionRule
@@ -30,6 +31,7 @@ class Harness:
         ask_handler: AskHandler | None = None,
         default_permission: str = "allow",
         system: str | None = None,
+        completion_predicate: CompletionPredicate | None = None,
         max_turns: int = 40,
         max_tokens: int = 4096,
         max_output_chars: int = DEFAULT_MAX_OUTPUT_CHARS,
@@ -44,6 +46,7 @@ class Harness:
             default="deny" if default_permission == "deny" else "allow",
         )
         self._system = system
+        self._completion_predicate = completion_predicate
         if max_turns < 1:
             raise ValueError("max_turns must be >= 1")
         self._max_turns = max_turns
@@ -94,7 +97,19 @@ class Harness:
             # the latter is unreliable per the source analysis.
             tool_uses = [b for b in response.content if isinstance(b, ToolUseBlock)]
             if not tool_uses:
-                # Prose-only response is a legitimate turn end: accept cleanly.
+                # Prose-only response is a legitimate turn end UNLESS a consumer
+                # supplied a completion predicate (I-2: a content-only response
+                # is not necessarily task completion).
+                if self._completion_predicate is not None:
+                    verdict = self._completion_predicate(messages, ctx)
+                    if isinstance(verdict, Incomplete):
+                        # WHY inject + continue (not return): feed the reason
+                        # back so the model self-corrects; max_turns bounds it,
+                        # and exhaustion surfaces as is_exhausted, never success.
+                        messages.append(
+                            Message(role="user", content=[TextBlock(text=verdict.reason)])
+                        )
+                        continue
                 return RunResult(status="completed", messages=messages, turns=turn)
 
             results = [

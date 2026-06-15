@@ -105,6 +105,20 @@ class RunResult:
     error: str | None = None
 
     @property
+    def ok(self) -> bool:
+        # WHY only 'completed' is ok (I-7): exhaustion / provider error must
+        # never read as success. Consumers guard with `if result.ok`, so the
+        # I-1/I-7 scar ("treated max-retries-exhausted as done") is structurally
+        # hard to write.
+        return self.status == "completed"
+
+    @property
+    def is_exhausted(self) -> bool:
+        """True when the run stopped because it hit the turn ceiling (I-7):
+        an explicit non-success terminal state, not a silent completion."""
+        return self.status == "max_turns"
+
+    @property
     def last_text(self) -> str:
         """Concatenated text of the final assistant message (the 'answer')."""
         for msg in reversed(self.messages):

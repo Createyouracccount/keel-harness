@@ -2,6 +2,14 @@
 re-implementing the enforcement patterns extracted from production
 coding-agent harnesses."""
 
+from .completion import (
+    Complete,
+    CompletionPredicate,
+    CompletionVerdict,
+    Incomplete,
+    required_tools_called,
+)
+from .criteria import CriteriaValidationError, validate_spec_against_schema
 from .harness import Harness
 from .hooks import Allow, Deny, HookDecision, PreToolHook, Rewrite
 from .permissions import (
@@ -32,10 +40,15 @@ from .types import (
 __all__ = [
     "Allow",
     "Auto",
+    "Complete",
+    "CompletionPredicate",
+    "CompletionVerdict",
+    "CriteriaValidationError",
     "Deny",
     "ForcedTool",
     "Harness",
     "HookDecision",
+    "Incomplete",
     "Message",
     "ModelResponse",
     "NamePatternRule",
@@ -58,4 +71,6 @@ __all__ = [
     "execute_tool_use",
     "forced_tool_call",
     "repair_orphan_tool_results",
+    "required_tools_called",
+    "validate_spec_against_schema",
 ]
