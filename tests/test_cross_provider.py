@@ -15,7 +15,7 @@ from __future__ import annotations
 import pytest
 from pydantic import BaseModel, ConfigDict
 
-from agent_harness import (
+from keel import (
     Allow,
     Harness,
     NamePatternRule,
@@ -24,9 +24,9 @@ from agent_harness import (
     ToolContext,
     ToolResultBlock,
 )
-from agent_harness.adapters.gemini import GeminiProvider
-from agent_harness.adapters.openai_chat import OpenAIProvider
-from agent_harness.testing import FakeProvider, text_response, tool_use_response
+from keel.adapters.gemini import GeminiProvider
+from keel.adapters.openai_chat import OpenAIProvider
+from keel.testing import FakeProvider, text_response, tool_use_response
 
 
 # --- shared tools/hook/rule (identical across providers) ---------------------

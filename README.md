@@ -1,8 +1,16 @@
-# agent-harness
+# Keel
 
-A portable, provider-agnostic agent harness. It re-implements the tool-call
-enforcement patterns extracted (as a spec, not as code) from an analysis of a
-production coding-agent harness:
+**A portable, fail-closed harness for LLM agent tool-call loops.**
+
+Keel is the keel of your agent: the structural spine that keeps the tool-call
+loop upright no matter what the model, the tools, or the network do. It is
+**provider-agnostic** and built on one rule — *nothing inside the loop is
+allowed to throw*. Bad schemas, unknown tools, hook denials, permission
+rejections, and crashing tool code all become structured results the model can
+recover from, never exceptions that kill the run.
+
+It re-implements the tool-call enforcement patterns extracted (as a spec, not as
+code) from an analysis of a production coding-agent harness:
 
 1. **Content-block loop control** — the loop continues iff the response
    contains a `tool_use` block; `stop_reason` is treated as unreliable and
@@ -23,19 +31,28 @@ production coding-agent harness:
 ## Install
 
 ```bash
-pip install -e .            # core (pydantic only)
-pip install -e '.[bedrock]' # + AWS Bedrock adapter (boto3)
-pip install -e '.[dev]'     # + pytest
+pip install keel-harness              # core (pydantic only)
+pip install 'keel-harness[bedrock]'   # + AWS Bedrock adapter (boto3)
+pip install 'keel-harness[openai]'    # + OpenAI / vLLM adapter
+pip install 'keel-harness[gemini]'    # + Google Gemini adapter
 ```
+
+Or from source:
+
+```bash
+pip install -e '.[dev]'               # editable + pytest
+```
+
+The package installs as `keel-harness`; you import it as `keel`.
 
 ## Contracts
 
-- **Provider** (`agent_harness.provider.Provider`): one sync method —
+- **Provider** (`keel.provider.Provider`): one sync method —
   `complete(*, messages, system, tools, tool_choice, max_tokens) -> ModelResponse`.
   Implement it to plug in any LLM backend. `BedrockClaudeProvider`
-  (`agent_harness.adapters.bedrock`) is the shipped reference adapter; it is
+  (`keel.adapters.bedrock`) is the shipped reference adapter; it is
   the only module allowed to import boto3 (enforced by `tests/test_boundary.py`).
-- **Tool** (`agent_harness.Tool`): subclass with `name`, `description`,
+- **Tool** (`keel.Tool`): subclass with `name`, `description`,
   `input_model` (a Pydantic model), optional `validate_input(parsed, ctx)`
   returning an error string to reject, and `execute(parsed, ctx)` which may
   raise freely — the pipeline converts exceptions to `is_error` results.
@@ -47,11 +64,11 @@ pip install -e '.[dev]'     # + pytest
   `ask` with no configured handler resolves to deny (fail-closed).
   `NamePatternRule(pattern, behavior)` covers the common glob case.
 
-## Wire your own (quickstart)
+## Quickstart
 
 ```python
-from agent_harness import Harness, NamePatternRule
-from agent_harness.adapters.bedrock import BedrockClaudeProvider
+from keel import Harness, NamePatternRule
+from keel.adapters.bedrock import BedrockClaudeProvider
 
 harness = Harness(
     provider=BedrockClaudeProvider("global.anthropic.claude-sonnet-4-6"),
@@ -63,13 +80,17 @@ result = harness.run("Do the thing.")                  # -> RunResult
 print(result.status, result.last_text)
 ```
 
-For tests, swap the provider for `agent_harness.testing.FakeProvider`
+For tests, swap the provider for `keel.testing.FakeProvider`
 (scripted responses, records every request) — zero network, zero cost.
 
-## Not ported, deliberately
+## Not in scope, deliberately
 
 App-specific machinery from the analyzed harness is out of scope: the TUI and
 rendering layer, session persistence/resume, prompt caching, context
 compaction, the LLM-based permission classifier ("auto mode"), Stop-hook
 forced continuation, OS-level sandboxing, and telemetry. The seven patterns
 above are the model-agnostic core; everything else is product, not harness.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

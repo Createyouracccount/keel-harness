@@ -6,8 +6,8 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from agent_harness import ForcedTool, forced_tool_call
-from agent_harness.testing import ExplodingProvider, FakeProvider, text_response, tool_use_response
+from keel import ForcedTool, forced_tool_call
+from keel.testing import ExplodingProvider, FakeProvider, text_response, tool_use_response
 
 
 class Verdict(BaseModel):

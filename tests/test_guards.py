@@ -6,7 +6,7 @@ import time
 
 import pytest
 
-from agent_harness.guards import call_with_timeout, truncate_output
+from keel.guards import call_with_timeout, truncate_output
 
 
 def test_truncation_announces_elision():

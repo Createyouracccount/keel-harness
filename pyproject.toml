@@ -3,12 +3,27 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agent-harness"
+name = "keel-harness"
 version = "0.1.0"
-description = "Portable agent-harness library: content-block loop control, error-as-tool-result, schema gates, hook/permission pipeline, fail-closed side queries, invariant repair, guards."
+description = "Keel: a portable, fail-closed harness for LLM agent tool-call loops — content-block loop control, error-as-tool-result, schema gates, hook/permission pipeline, fail-closed forced calls, invariant repair, guards."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "kimdonguk" }]
+keywords = ["llm", "agent", "tool-calling", "harness", "anthropic", "bedrock", "openai", "gemini"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries",
+]
 dependencies = ["pydantic>=2.5"]
+
+[project.urls]
+Homepage = "https://github.com/Createyouracccount/keel-harness"
+Repository = "https://github.com/Createyouracccount/keel-harness"
+Issues = "https://github.com/Createyouracccount/keel-harness/issues"
 
 [project.optional-dependencies]
 bedrock = ["boto3>=1.34"]
@@ -19,7 +34,7 @@ vllm = ["openai>=1.40"]
 dev = ["pytest>=8"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agent_harness"]
+packages = ["src/keel"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

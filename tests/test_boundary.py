@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-import agent_harness
+import keel
 
 # token (as it appears in import statements) -> the ONLY filename allowed to use it.
 # WHY match import tokens, not bare names: "openai" must not flag the OpenAI-
@@ -24,7 +24,7 @@ SDK_RULES = {
 
 
 def _core_files():
-    core_dir = Path(agent_harness.__file__).parent
+    core_dir = Path(keel.__file__).parent
     return core_dir, list(core_dir.rglob("*.py"))
 
 
@@ -44,5 +44,5 @@ def test_core_modules_import_without_any_sdk_installed():
     # present (no boto3/openai/google-genai), proving the adapters are opt-in.
     import importlib
 
-    for module in ("agent_harness", "agent_harness.harness", "agent_harness.sidequery"):
+    for module in ("keel", "keel.harness", "keel.sidequery"):
         importlib.import_module(module)

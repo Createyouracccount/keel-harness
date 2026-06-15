@@ -3,7 +3,7 @@ Stub modeled on ai.google.dev/gemini-api function-calling shapes (2026-06-14).""
 
 from __future__ import annotations
 
-from agent_harness import (
+from keel import (
     ForcedTool,
     Message,
     Required,
@@ -12,7 +12,7 @@ from agent_harness import (
     ToolSpec,
     ToolUseBlock,
 )
-from agent_harness.adapters.gemini import GeminiProvider
+from keel.adapters.gemini import GeminiProvider
 
 
 class _Models:

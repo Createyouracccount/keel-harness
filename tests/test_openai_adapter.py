@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 
-from agent_harness import (
+from keel import (
     ForcedTool,
     Message,
     Required,
@@ -13,8 +13,8 @@ from agent_harness import (
     ToolSpec,
     ToolUseBlock,
 )
-from agent_harness.adapters.openai_chat import OpenAIProvider
-from agent_harness.adapters.vllm import VLLMOpenAIProvider
+from keel.adapters.openai_chat import OpenAIProvider
+from keel.adapters.vllm import VLLMOpenAIProvider
 
 
 class _Completions:
@@ -117,7 +117,7 @@ def test_tool_result_round_trip_serialization():
     # An assistant tool_use followed by a user tool_result must serialize to an
     # assistant message with tool_calls THEN a role:"tool" message.
     client = _StubOpenAIClient(_TOOL_CALL_RESPONSE)
-    from agent_harness import ToolResultBlock
+    from keel import ToolResultBlock
 
     OpenAIProvider("gpt-4o", client=client).complete(
         messages=[

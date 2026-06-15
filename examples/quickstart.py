@@ -17,7 +17,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from agent_harness import (
+from keel import (
     Harness,
     NamePatternRule,
     Rewrite,
@@ -27,7 +27,7 @@ from agent_harness import (
     ToolUseBlock,
     forced_tool_call,
 )
-from agent_harness.testing import FakeProvider, text_response, tool_use_response
+from keel.testing import FakeProvider, text_response, tool_use_response
 
 
 # --- tools -------------------------------------------------------------------
@@ -66,7 +66,7 @@ class DeleteFileTool(Tool):
 def redact_hook(tool_name: str, tool_input: dict, ctx: ToolContext):
     if tool_name == "echo" and "secret" in tool_input.get("message", ""):
         return Rewrite({"message": tool_input["message"].replace("secret", "[REDACTED]")})
-    from agent_harness import Allow
+    from keel import Allow
 
     return Allow()
 

@@ -5,8 +5,8 @@ from __future__ import annotations
 
 import json
 
-from agent_harness import ForcedTool, Message, TextBlock, ToolSpec, ToolUseBlock
-from agent_harness.adapters.bedrock import BEDROCK_ANTHROPIC_VERSION, BedrockClaudeProvider
+from keel import ForcedTool, Message, TextBlock, ToolSpec, ToolUseBlock
+from keel.adapters.bedrock import BEDROCK_ANTHROPIC_VERSION, BedrockClaudeProvider
 
 
 class _StubBody:

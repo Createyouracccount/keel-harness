@@ -1,5 +1,6 @@
-"""agent-harness: a portable agent harness re-implementing the tool-call
-enforcement patterns extracted from production coding-agent harnesses."""
+"""Keel: a portable, fail-closed harness for LLM agent tool-call loops,
+re-implementing the enforcement patterns extracted from production
+coding-agent harnesses."""
 
 from .harness import Harness
 from .hooks import Allow, Deny, HookDecision, PreToolHook, Rewrite

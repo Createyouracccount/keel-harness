@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import time
 
-from agent_harness import (
+from keel import (
     Allow,
     Deny,
     NamePatternRule,
@@ -15,7 +15,7 @@ from agent_harness import (
     ToolRegistry,
     execute_tool_use,
 )
-from agent_harness.types import ToolUseBlock
+from keel.types import ToolUseBlock
 
 
 def _block(name="echo", tool_input=None, block_id="tu_1"):

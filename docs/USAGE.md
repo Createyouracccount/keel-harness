@@ -1,4 +1,4 @@
-# agent-harness — Usage Guide
+# Keel — Usage Guide
 
 The harness core is provider-agnostic: it depends only on the `Provider`
 protocol and a set of neutral content blocks. You wire tools, hooks, and
@@ -28,7 +28,7 @@ The consumer code is **identical** across backends. Only the `provider=`
 argument changes:
 
 ```python
-from agent_harness import Harness, NamePatternRule
+from keel import Harness, NamePatternRule
 
 common = dict(
     tools=[MyTool()],
@@ -37,16 +37,16 @@ common = dict(
 )
 
 # --- pick ONE backend ---
-from agent_harness.adapters.bedrock import BedrockClaudeProvider
+from keel.adapters.bedrock import BedrockClaudeProvider
 harness = Harness(provider=BedrockClaudeProvider("global.anthropic.claude-sonnet-4-6"), **common)
 
-from agent_harness.adapters.openai_chat import OpenAIProvider
+from keel.adapters.openai_chat import OpenAIProvider
 harness = Harness(provider=OpenAIProvider("gpt-4o"), **common)
 
-from agent_harness.adapters.gemini import GeminiProvider
+from keel.adapters.gemini import GeminiProvider
 harness = Harness(provider=GeminiProvider("gemini-2.5-flash"), **common)
 
-from agent_harness.adapters.vllm import VLLMOpenAIProvider
+from keel.adapters.vllm import VLLMOpenAIProvider
 harness = Harness(
     provider=VLLMOpenAIProvider("meta-llama/Llama-3.1-8B-Instruct",
                                 base_url="http://localhost:8000/v1"),
@@ -71,10 +71,10 @@ and no keys.
 from pydantic import BaseModel, ConfigDict
 from typing import Literal
 
-from agent_harness import (
+from keel import (
     Harness, Tool, ToolContext, NamePatternRule, forced_tool_call,
 )
-from agent_harness.testing import FakeProvider, text_response, tool_use_response
+from keel.testing import FakeProvider, text_response, tool_use_response
 
 
 class SearchInput(BaseModel):
@@ -128,21 +128,21 @@ need keys — the test suite never makes them.
 
 ```python
 # OpenAI — needs OPENAI_API_KEY
-from agent_harness.adapters.openai_chat import OpenAIProvider
+from keel.adapters.openai_chat import OpenAIProvider
 print(OpenAIProvider("gpt-4o").complete(
     messages=[Message(role="user", content=[TextBlock(text="say 'ok'")])]).last_text)
 
 # Gemini — needs GEMINI_API_KEY (or GOOGLE_API_KEY)
-from agent_harness.adapters.gemini import GeminiProvider
+from keel.adapters.gemini import GeminiProvider
 GeminiProvider("gemini-2.5-flash", api_key=os.environ["GEMINI_API_KEY"]).complete(...)
 
 # Bedrock — needs AWS credentials (AWS_PROFILE / role) + Bedrock model access
-from agent_harness.adapters.bedrock import BedrockClaudeProvider
+from keel.adapters.bedrock import BedrockClaudeProvider
 BedrockClaudeProvider("global.anthropic.claude-sonnet-4-6", region_name="us-east-1").complete(...)
 
 # vLLM — needs a running server started WITH tool calling enabled:
 #   vllm serve <model> --enable-auto-tool-choice --tool-call-parser llama3_json
-from agent_harness.adapters.vllm import VLLMOpenAIProvider
+from keel.adapters.vllm import VLLMOpenAIProvider
 VLLMOpenAIProvider("<model>", base_url="http://localhost:8000/v1").complete(...)
 ```
 

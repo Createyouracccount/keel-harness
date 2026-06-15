@@ -6,7 +6,7 @@ from __future__ import annotations
 import pytest
 from pydantic import BaseModel, ConfigDict
 
-from agent_harness import Tool, ToolContext
+from keel import Tool, ToolContext
 
 
 class EchoInput(BaseModel):

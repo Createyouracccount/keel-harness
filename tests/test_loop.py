@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from agent_harness import Harness, ToolResultBlock
-from agent_harness.testing import ExplodingProvider, FakeProvider, text_response, tool_use_response
+from keel import Harness, ToolResultBlock
+from keel.testing import ExplodingProvider, FakeProvider, text_response, tool_use_response
 
 
 def test_litmus_a_prose_only_ends_cleanly(echo_tool):

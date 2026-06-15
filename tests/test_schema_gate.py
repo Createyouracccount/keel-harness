@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from agent_harness import Harness, ToolContext, ToolResultBlock
-from agent_harness.testing import FakeProvider, text_response, tool_use_response
+from keel import Harness, ToolContext, ToolResultBlock
+from keel.testing import FakeProvider, text_response, tool_use_response
 
 
 def _first_tool_result(result):

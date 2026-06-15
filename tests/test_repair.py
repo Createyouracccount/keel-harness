@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from agent_harness import Message, TextBlock, ToolResultBlock, ToolUseBlock
-from agent_harness.repair import ORPHAN_RESULT_TEXT, repair_orphan_tool_results
+from keel import Message, TextBlock, ToolResultBlock, ToolUseBlock
+from keel.repair import ORPHAN_RESULT_TEXT, repair_orphan_tool_results
 
 
 def _assistant_with_tools(*ids):

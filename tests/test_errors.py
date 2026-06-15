@@ -3,8 +3,8 @@ become is_error results, never raised exceptions."""
 
 from __future__ import annotations
 
-from agent_harness import Harness, ToolResultBlock
-from agent_harness.testing import FakeProvider, text_response, tool_use_response
+from keel import Harness, ToolResultBlock
+from keel.testing import FakeProvider, text_response, tool_use_response
 
 from conftest import FailingTool
 
